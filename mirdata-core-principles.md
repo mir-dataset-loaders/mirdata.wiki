@@ -5,6 +5,7 @@
 4. **Flexibility**: `mirdata`'s code should favor flexibility over generalizability.
 5. **Beginner Friendly**: If any of the above principles do not hold for Python beginners, we have failed!
 6. **Reliability**: `mirdata` should be well-tested and work reliably.
+7. **Eficiency**: we should optimize the time of contributors.
 
 ## P1: Ease of Use
 * The API should, whenever possible, avoid exposing classes to the user.
@@ -13,7 +14,7 @@
 * We do not use kwargs
 
 #### Example: Why is `Track` a class and not a dictionary?
-We would like `Track` objects to simply be dictionaries and not classes. However, since the data provided in `Track` objects give you access to in-memory annotation and audio data, this can quickly take up lots of space if it were a dictionary. In a class, we're able to use properties and cached-properties in order to lazy load data as it's used, which we cannot do easily in a dictionary.
+We would like `Track` objects to simply be dictionaries and not classes. However, since the data provided in `Track` objects give you access to in-memory annotation and audio data, this can quickly take up lots of space if it was a dictionary. In a class, we're able to use properties and cached-properties in order to lazy load data as it's used, which we cannot do easily in a dictionary.
 
 ## P2: Ease of Contribution
 * Adding a new dataset loader should be well documented and easy, especially for someone unfamiliar with the library
@@ -33,8 +34,8 @@ The data provided in music datasets vary widely in format and conventions. `mird
     * dataset modules require a `download`, `load`, `validate`, `cite` and `track_ids` method, and we believe these to be universal to all datasets.
     * Track objects require a `to_jams()` method.
 
-#### Example: tempo annotations
-Tempo annotations may be very simple, providing a beats-per-minute value as a float, or they may be complex, providing multiple time-varying tempo values. If we wanted one tempo format that supports both these cases, we either have to reduce the complex case to a single value, or expand the simple case to be time varying unnecessarily. For this reason, we let each dataset loader specify tempo freely.
+#### Example: audio loaders
+Audio loaders might require to load audio that is mono or multi-channel depending on the dataset. For this reason, we let each dataset loader specify how to load audio freely.
 
 #### Example: Jams support
 If users require a standardized format across all datasets, we support conversion to `jams` format via the `Track.to_jams()` method. 
@@ -48,3 +49,8 @@ If users require a standardized format across all datasets, we support conversio
 * The code should be thoroughly tested.
 * We should prioritize fixing bugs over adding new features
 * We should be responsive to issues and contributions
+
+## P7: Efficiency
+All `mirdata` contributors are investing their valuable time to make the library better. To be respectful with their time, we should be as efficient as possible in reviewing and addressing issues. This includes: 
+* Assign issues and reviews evenly to split efforts.
+* Work only on issues and reviews when requested, to avoid doubling efforts.
